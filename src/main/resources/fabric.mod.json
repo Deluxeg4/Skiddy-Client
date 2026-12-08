@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "skiddy",
+  "version": "1.0.0",
+  "name": "Skiddy Client",
+  "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "dev.skiddy.loader.SkiddyEntrypoint"
+    ],
+    "client": [
+      "dev.skiddy.loader.SkiddyEntrypoint"
+    ]
+  },
+  "mixins": [
+    "client.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": ">=0.141.6"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/fabric-api-bundled.jar"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+package dev.skiddy.music.mp3;
+
+public class Crc16 {
+   private short crc = -1;
+
+   public void add_bits(int bitstring, int length) {
+      int bitmask = 1 << length - 1;
+
+      do {
+         if ((this.crc & '耀') == 0 ^ (bitstring & bitmask) == 0) {
+            this.crc = (short)(this.crc << 1);
+            this.crc = (short)(this.crc ^ -32763);
+         } else {
+            this.crc = (short)(this.crc << 1);
+         }
+      } while ((bitmask >>>= 1) != 0);
+   }
+
+   public short checksum() {
+      short sum = this.crc;
+      this.crc = -1;
+      return sum;
+   }
+}
